@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model MedicalEncounter {
+  id            String   @id @default(uuid())
+  patientName   String
+  date          DateTime @default(now())
+  doctorNotes   String
+  status        String   @default("Pending Review") // Pending Review, Coded, Flagged
+  aiConfidence  Float?
+  createdAt     DateTime @default(now())
+  submissions   BillingSubmission[]
+}
+
+model InsuranceRules {
+  id                     String @id @default(uuid())
+  ruleCode               String @unique
+  requirementDescription String
+  category               String
+}
+
+model BillingSubmission {
+  id                 String           @id @default(uuid())
+  encounterId        String
+  encounter          MedicalEncounter @relation(fields: [encounterId], references: [id], onDelete: Cascade)
+  generatedICD10Codes String
+  aiReasoning        String?
+  isApproved         Boolean          @default(false)
+  createdAt          DateTime         @default(now())
+}
