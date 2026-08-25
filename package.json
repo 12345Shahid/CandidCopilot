@@ -1,6 +1,9 @@
 {
   "name": "candid-copilot",
   "version": "0.1.0",
+  "description": "An autonomous AI medical coding assistant powered by Gemini 2.0 Flash.",
+  "author": "Shahid",
+  "keywords": ["medical", "ai", "coding", "icd10", "gemini", "nextjs"],
   "private": true,
   "scripts": {
     "dev": "next dev",
